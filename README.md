@@ -22,6 +22,8 @@ A six-axis, tabletop robotic arm project inspired by collaborative industrial ar
 - Candidate DC distribution: shared nominal 48 V bus; final bus and protection design TBD.
 - Candidate transmissions: custom cycloidal reducers, with ratios varied by joint.
 - Position feedback: rotor feedback for FOC plus independent output-side joint encoders.
+- Network direction: 10BASE-T1S (IEEE 802.3cg) Single Pair Ethernet, using a multidrop segment and PLCA.
+- Host/AI connectivity: Ethernet uplink to a robot controller/gateway; robot command API and message schema TBD.
 - J2/J3: evaluate normally-engaged brakes and counterbalance; do not rely on motor holding torque or gearbox friction for safe holding.
 
 All items above are design candidates, not released specifications.
@@ -39,7 +41,7 @@ All items above are design candidates, not released specifications.
 - `firmware/` — joint and robot firmware.
 - `simulation/` — kinematic, dynamic and control simulations.
 - `manufacturing/` — drawings, fabrication notes and assembly instructions.
-- `test/ ` — test plans, results and calibration records.
+- `test/` — test plans, results and calibration records.
 
 ## Engineering rules
 
@@ -50,6 +52,7 @@ All items above are design candidates, not released specifications.
 5. Validate gearbox efficiency, backlash, stiffness, thermal limits and bearing loads experimentally.
 6. Treat the ±0.5 mm repeatability target as an acceptance objective, not a guaranteed result.
 7. Keep safety-critical stopping, overcurrent and bus protection independent of high-level application software.
+8. Keep real-time motor-control loops local; do not depend on AI or network availability for motor commutation or safety.
 
 ## First engineering milestones
 
@@ -57,8 +60,9 @@ All items above are design candidates, not released specifications.
 2. Confirm motor variants, encoder options, and manufacturer interface data.
 3. Establish joint torque/speed/thermal design cases from a mass budget.
 4. Develop and test one representative joint module before duplicating it.
-5. Build the arm kinematic model and verify reach, singularities and collision envelopes.
-6. Iterate mechanical and electrical designs from measured prototype data.
+5. Validate the 10BASE-T1S physical network and select the robot application protocol.
+6. Build the arm kinematic model and verify reach, singularities and collision envelopes.
+7. Iterate mechanical and electrical designs from measured prototype data.
 
 ## License
 
