@@ -19,12 +19,15 @@ A six-axis, tabletop robotic arm project inspired by collaborative industrial ar
 
 - Candidate motor: CubeMars RI50 KV100 frameless inrunner BLDC.
 - Candidate drive: one custom FOC joint-controller PCB per axis.
-- Candidate DC distribution: shared nominal 48 V bus; final bus and protection design TBD.
+- Candidate DC distribution: shared nominal 48 V motor bus, kept available during controller sleep; final voltage and protection design TBD.
+- Joint electronics: candidate onsemi T30HM1TS2500 10BASE-T1S MAC-PHY with always-on VBAT wake domain and INH-controlled switched low-voltage regulators.
+- Torque production: separate hardwired torque-inhibit / safety path, independent of the T1S network, MCU and AI host.
 - Candidate transmissions: custom cycloidal reducers, with ratios varied by joint.
 - Position feedback: rotor feedback for FOC plus independent output-side joint encoders.
 - Network direction: 10BASE-T1S (IEEE 802.3cg) Single Pair Ethernet, using a multidrop segment and PLCA.
 - Host/AI connectivity: Ethernet uplink to a robot controller/gateway; robot command API and message schema TBD.
 - J2/J3: evaluate normally-engaged brakes and counterbalance; do not rely on motor holding torque or gearbox friction for safe holding.
+- PoDL: not used on the shared multidrop T1S pair in Rev A; separate power conductors are the baseline.
 
 All items above are design candidates, not released specifications.
 
