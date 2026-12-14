@@ -52,6 +52,14 @@ The T30HM1TS2500 datasheet describes VBAT operation with a low-power sleep detec
 - Independent hardwired safety chain / torque-inhibit and energy-isolation path.
 - Tool interface for the Robotiq 2F-85.
 
+## Joint-controller MCU
+
+- **Selected MCU platform:** STM32G4, with STM32G431CBT6 as the initial Rev A candidate.
+- Each joint MCU executes local FOC, synchronized current sampling, rotor-feedback processing, local torque/speed control and fast fault handling.
+- Keep coordinated trajectory generation at the robot-level controller; do not close phase-current or FOC loops over 10BASE-T1S.
+- The T30HM1TS2500 remains a separate SPI-connected 10BASE-T1S MAC-PHY.
+- Treat STM32G431CBT6 as a candidate until PWM, ADC trigger/channel, encoder SPI/SSI, T30 SPI/GPIO and remaining I/O allocations are checked against the actual package pinout. See [ADR 0004](../decisions/0004-joint-controller-mcu.md).
+
 ## Control partitioning
 
 - Keep current, torque and FOC loops local to each joint controller; do not close motor phase-control loops over the network.
