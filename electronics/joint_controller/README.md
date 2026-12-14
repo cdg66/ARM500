@@ -2,6 +2,17 @@
 
 Custom RI-series motor controller PCB — requirements and design not yet frozen.
 
+## Motor-bus branch protection
+
+- **Selected Rev A eFuse:** Texas Instruments TPS16851AVMAR.
+- Install one independent eFuse per motor controller (six devices across the six-axis arm); do not use one eFuse for the entire arm.
+- Place the eFuse in series between the shared nominal 48 V motor DC bus and that joint's motor-controller DC input.
+- Keep the eFuse's adjustable current limit and transient timer configurable from the final electrical design; do not freeze their resistor values until the motor controller's DC-input current profile, startup capacitance and wiring are characterized.
+- Route and report each branch's fault and current-monitoring signals to the local MCU where appropriate.
+- Validate thermal performance, PCB copper/thermal-pad layout, fault response, startup/inrush behavior, and coordination with upstream branch wiring and fusing against the TI datasheet.
+- The eFuse is branch protection, not a safety-rated torque-disable or emergency-stop function.
+- Confirm reverse-current behavior with the inverter's regenerative-braking path. Do not allow eFuse operation to leave regenerated energy without a controlled path to the DC bus/braking-energy system.
+
 ## Communications
 
 - Candidate MAC-PHY: onsemi T30HM1TS2500, using its SPI host interface.
@@ -51,13 +62,13 @@ Planned design topics:
 - brake driver/interface and brake-state feedback where fitted;
 - T30 VBAT always-on branch and INH-controlled regulator enables;
 - 10BASE-T1S interface, bus protection and network connector(s);
-- motor-bus and low-voltage power connectors and local power conversion.
+- motor-bus eFuse branch and local power conversion.
 
-Do not select MOSFET voltage/current ratings or current-sense topology until the bus, motor variant, peak current, braking energy and thermal constraints are defined. Validate the 10BASE-T1S topology, termination and EMC against the chosen transceiver reference design.
+Do not select inverter MOSFET voltage/current ratings or current-sense topology until the bus, motor variant, peak current, braking energy and thermal constraints are defined. Validate the 10BASE-T1S topology, termination and EMC against the chosen transceiver reference design.
 
 ## Bring-up sequence to implement
 
-1. Confirm the motor DC bus and hardware torque-inhibit state.
+1. Confirm the motor DC bus, branch-eFuse state and hardware torque-inhibit state.
 2. Power the T30 VBAT domain; verify standby/sleep behavior.
 3. Apply a valid local or bus wake event; verify INH and switched regulator startup.
 4. Verify T30 VCC/VIO, IRQ and SPI communication.
