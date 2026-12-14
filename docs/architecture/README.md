@@ -28,7 +28,8 @@ The T30HM1TS2500 datasheet describes VBAT operation with a low-power sleep detec
 ## Power distribution and torque inhibit
 
 - Shared motor DC bus: nominal 48 V, provisional, remains present during joint-controller sleep.
-- Each joint gets a separately protected motor-bus branch and a separately protected always-on T30 VBAT branch.
+- **Motor-branch protection:** TI TPS16851AVMAR, one eFuse per motor-controller DC input (six independent branches total).
+- Each joint also gets a separately protected always-on T30 VBAT branch.
 - Local low-voltage regulators are enabled by the T30 INH output and switched off in Sleep.
 - The motor inverter's gate-driver enable / torque-production path is controlled by a separate hardwired safety chain. It must default to torque inhibited during reset, brownout, MCU boot, communications loss and any safety fault.
 - Emergency stop, protective stop, fault latch, brake control and energy isolation require a dedicated safety architecture and risk assessment. Do not assume the T30, network, application MCU or a generic gate-driver enable pin is safety-rated.
@@ -42,6 +43,7 @@ The T30HM1TS2500 datasheet describes VBAT operation with a low-power sleep detec
 - Six modular joint actuators.
 - One joint controller per axis (proposed).
 - Shared DC power distribution.
+- Six independent TPS16851AVMAR motor-controller input eFuse branches.
 - Always-on VBAT and T30 wake domain per joint.
 - Switched low-voltage control electronics per joint.
 - 10BASE-T1S multidrop network with assigned PLCA IDs and a designated coordinator.
