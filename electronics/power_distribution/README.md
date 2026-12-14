@@ -3,6 +3,8 @@
 ## Rev A direction
 
 - Shared nominal 48 V motor DC bus, provisional.
+- **Selected motor-branch eFuse: TI TPS16851AVMAR, one device per motor controller (six total).**
+- Each eFuse is in series between the shared motor bus and its individual joint-controller DC input; it is not a single arm-level eFuse.
 - Keep the motor bus available while joint control electronics sleep.
 - Provide a separately protected always-on VBAT branch to each onsemi T30HM1TS2500.
 - Use each T30 INH output to control the enable input(s) of that joint's low-voltage regulator(s).
@@ -11,10 +13,20 @@
 
 ## Per-joint power domains
 
-1. **Motor bus:** 48 V nominal candidate, remains present during controller sleep. Each branch requires appropriate overcurrent protection and fault isolation.
+1. **Motor bus:** 48 V nominal candidate, remains present during controller sleep. Each joint motor-controller branch is protected by one TI TPS16851AVMAR eFuse.
 2. **Always-on wake domain:** protected VBAT to the T30 MAC-PHY. This domain remains alive in Sleep.
 3. **Switched control domain:** local regulator rails enabled by T30 INH. Includes MCU, motor-control logic, encoder interfaces and T30 VCC/VIO where allowed by the datasheet sequence.
 4. **Torque-enable domain:** independent hardwired safety permissive to the gate-driver/inverter. It must default to torque inhibited and must not be controlled solely by the T30, MCU or network.
+
+## TPS16851AVMAR implementation requirements
+
+- Use one device per motor-controller DC input, six devices total.
+- Set the adjustable current limit and transient timer only after measuring or calculating the motor controller's DC-input current under continuous load, acceleration, current limiting, startup and fault conditions. Do not equate motor phase current directly with 48 V bus current.
+- Verify input/output capacitance and inrush against the eFuse startup and timer behavior.
+- Validate the fast-trip and overload response against legitimate controller transients and the branch wiring's safe current.
+- Check device dissipation, thermal-pad connection, copper area, vias and enclosure temperature using the actual PCB stack-up.
+- Confirm reverse-current/regenerative behavior with the inverter and DC-bus energy-management design. The eFuse is not a regenerative-energy sink or bus clamp.
+- Keep the eFuse fault response separate from the independent hardwired torque-inhibit and emergency-stop architecture.
 
 ## Design cautions
 
@@ -34,7 +46,9 @@ No PoDL on the shared multidrop T1S pair in Rev A. Use separate power conductors
 
 - Confirm nominal/minimum/maximum motor-bus voltage and transient envelope.
 - Confirm T30 VBAT operating limits from the exact datasheet revision.
-- Select branch protection and filtering.
+- Finalize TPS16851AVMAR current-limit and timer settings from motor-controller DC-input measurements.
+- Validate TPS16851AVMAR thermal layout and reverse-current behavior.
+- Select branch wiring, connectors and any supplementary fuse coordination.
 - Select regulator topology and verify INH electrical compatibility.
 - Calculate joint peak/continuous power, simultaneous bus loading and cable voltage drop.
 - Design regenerative-energy handling and bus discharge/isolation.
