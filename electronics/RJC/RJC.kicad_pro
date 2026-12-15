@@ -458,6 +458,18 @@
           "label": "Current",
           "name": "Current",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "KLC_S4.1",
+          "name": "KLC_S4.1",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "KLC_S3.3",
+          "name": "KLC_S3.3",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -508,7 +520,7 @@
         "uuid": "058e0055-fed5-4058-9e36-426401406639"
       }
     ],
-    "used_designators": "#PWR1-44,#PWR91,#PWR96-100,C14-25,C29-30,C71-72,D1-4,FL1,J1,R1,R7-10,R34-56,R66,TP1,U1-3,Y2-3",
+    "used_designators": "#PWR1-57,#PWR91,#PWR96-101,C14-31,C59,C69,C71-72,D1-4,FL1,J1-2,R1,R7-10,R34-56,R66,SW1,TP1,U1-5,Y2-3",
     "variants": [
       {
         "name": "UNHEATED"
@@ -539,6 +551,10 @@
     [
       "368be6b3-21f4-452d-b8c3-9f34b19714f6",
       "PROTECTION"
+    ],
+    [
+      "c84664df-7c0f-4b5c-b168-33bf35bed8da",
+      "IMU"
     ]
   ],
   "text_variables": {},

@@ -2311,7 +2311,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 59.69) (xy 100.33 67.31)
+			(xy 100.33 58.42) (xy 100.33 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2321,7 +2321,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 59.69) (xy 111.76 67.31)
+			(xy 111.76 58.42) (xy 111.76 67.31)
 		)
 		(stroke
 			(width 0)
@@ -3303,7 +3303,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 111.76 59.69 0)
+		(at 111.76 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3314,7 +3314,7 @@
 		(fields_autoplaced yes)
 		(uuid "27d4f85e-5860-4848-9a6a-382f20f86420")
 		(property "Reference" "#PWR08"
-			(at 111.76 63.5 0)
+			(at 111.76 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3325,7 +3325,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 111.76 54.61 0)
+			(at 111.76 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3335,7 +3335,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 59.69 0)
+			(at 111.76 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3346,7 +3346,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 59.69 0)
+			(at 111.76 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3357,7 +3357,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 111.76 59.69 0)
+			(at 111.76 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4757,7 +4757,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 100.33 59.69 0)
+		(at 100.33 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4768,7 +4768,7 @@
 		(fields_autoplaced yes)
 		(uuid "788f1a78-27e7-4006-a0a2-505d12d69f85")
 		(property "Reference" "#PWR09"
-			(at 100.33 63.5 0)
+			(at 100.33 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4779,7 +4779,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 100.33 54.61 0)
+			(at 100.33 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4789,7 +4789,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 100.33 59.69 0)
+			(at 100.33 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4800,7 +4800,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 100.33 59.69 0)
+			(at 100.33 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4811,7 +4811,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 100.33 59.69 0)
+			(at 100.33 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
