@@ -2132,6 +2132,12 @@
 		(uuid "72c2fcea-8f6a-435e-a6ea-683530da5022")
 	)
 	(junction
+		(at 187.96 201.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "736a5d9e-dfbb-4f2f-80a1-97d1397ba9fa")
+	)
+	(junction
 		(at 250.19 201.93)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2198,6 +2204,18 @@
 		(uuid "e1369c11-d769-4fe5-ac1b-bc24bf1e00e9")
 	)
 	(junction
+		(at 187.96 194.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e41e9ec7-1e63-4fee-a652-cc8df160b6c8")
+	)
+	(junction
+		(at 187.96 186.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e6805024-ce09-4e59-8fdb-92ea911eab1e")
+	)
+	(junction
 		(at 236.22 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2232,6 +2250,16 @@
 			(type default)
 		)
 		(uuid "028e02e1-6343-4f98-a0cf-d8ba2efc84f7")
+	)
+	(wire
+		(pts
+			(xy 187.96 186.69) (xy 200.66 186.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04271990-7e6d-4537-8f0f-dbc5ad39d2e6")
 	)
 	(wire
 		(pts
@@ -2425,7 +2453,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 186.69) (xy 200.66 186.69)
+			(xy 35.56 186.69) (xy 187.96 186.69)
 		)
 		(stroke
 			(width 0)
@@ -2552,6 +2580,16 @@
 			(type default)
 		)
 		(uuid "3abafbf0-1eb2-41a7-92e6-b2a7d578eef0")
+	)
+	(wire
+		(pts
+			(xy 187.96 194.31) (xy 200.66 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42874b6c-1602-49e7-9382-f31fa1b98962")
 	)
 	(wire
 		(pts
@@ -2785,6 +2823,16 @@
 	)
 	(wire
 		(pts
+			(xy 187.96 209.55) (xy 187.96 227.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bf1b850-134a-4603-aadf-339ad6766779")
+	)
+	(wire
+		(pts
 			(xy 91.44 133.35) (xy 91.44 74.93)
 		)
 		(stroke
@@ -2902,6 +2950,16 @@
 			(type default)
 		)
 		(uuid "8f1c2814-84c6-4689-a3c5-6cb21f2f9677")
+	)
+	(wire
+		(pts
+			(xy 187.96 201.93) (xy 200.66 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9591bac7-4657-421b-89ba-8ef310a46692")
 	)
 	(wire
 		(pts
@@ -3757,6 +3815,187 @@
 				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
 					(reference "#PWR036")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 187.96 205.74 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "176b9625-922b-4a27-8704-c1978c157d01")
+		(property "Reference" "R59"
+			(at 191.516 203.708 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10K"
+			(at 191.516 205.486 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 186.944 205.486 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf"
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 187.96 205.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Precision" "1%"
+			(at 192.024 209.042 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 192.024 207.264 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey Part Number (CT)" ""
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RMCF0402FT10K0"
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFG" "Stackpole Electronics"
+			(at 187.96 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b693a762-441d-4625-8b3e-be3c591176ff")
+		)
+		(pin "1"
+			(uuid "5477eaf0-9f29-4fb3-ac03-e424c467fba3")
+		)
+		(instances
+			(project "RJC"
+				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
+					(reference "R59")
+					(unit 1)
+					(variant
+						(name "UNHEATED")
+						(dnp yes)
+						(in_bom no)
+					)
 				)
 			)
 		)
@@ -6521,6 +6760,187 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 187.96 190.5 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5480c13e-7540-4cc3-8a35-cf10b8ae8c7c")
+		(property "Reference" "R56"
+			(at 191.516 188.468 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "442K"
+			(at 191.516 190.246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 186.944 190.246 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 187.96 190.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Precision" "1%"
+			(at 192.024 193.802 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 192.024 192.024 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey Part Number (CT)" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFG" ""
+			(at 187.96 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "29419650-fd21-4124-8bad-48a4f9e8584e")
+		)
+		(pin "1"
+			(uuid "b9c3c00e-f332-4587-aa65-6fc0d74681a7")
+		)
+		(instances
+			(project "RJC"
+				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
+					(reference "R56")
+					(unit 1)
+					(variant
+						(name "UNHEATED")
+						(dnp yes)
+						(in_bom no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Polarized_US")
 		(at 378.46 62.23 0)
 		(mirror y)
@@ -8677,6 +9097,84 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 187.96 227.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c0892b4d-caf8-4b74-a520-19ad02e37fa6")
+		(property "Reference" "#PWR064"
+			(at 187.96 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RTN"
+			(at 187.96 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 227.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 227.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 187.96 227.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ac6253a7-2b63-4eb0-b14f-d2805c013e69")
+		)
+		(instances
+			(project "RJC"
+				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
+					(reference "#PWR064")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 121.92 143.51 0)
 		(unit 1)
 		(body_style 1)
@@ -9305,6 +9803,187 @@
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
 					(reference "R45")
+					(unit 1)
+					(variant
+						(name "UNHEATED")
+						(dnp yes)
+						(in_bom no)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 187.96 198.12 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d6e7b8d7-d5c2-4bd8-82d5-eea62b305393")
+		(property "Reference" "R58"
+			(at 191.516 196.088 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "49K9"
+			(at 191.516 197.866 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 186.944 197.866 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 187.96 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Precision" "1%"
+			(at 192.024 201.422 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 192.024 199.644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey Part Number (CT)" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFG" ""
+			(at 187.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a50fa7f2-8dc6-4da4-8740-ca58a6c06ba1")
+		)
+		(pin "1"
+			(uuid "ec442bed-2308-4db3-8e65-c3e16afc15f3")
+		)
+		(instances
+			(project "RJC"
+				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
+					(reference "R58")
 					(unit 1)
 					(variant
 						(name "UNHEATED")

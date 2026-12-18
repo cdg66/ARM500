@@ -470,6 +470,12 @@
           "label": "KLC_S3.3",
           "name": "KLC_S3.3",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Part Number",
+          "name": "Part Number",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -520,7 +526,7 @@
         "uuid": "058e0055-fed5-4058-9e36-426401406639"
       }
     ],
-    "used_designators": "#PWR1-57,#PWR91,#PWR96-101,C14-31,C59,C69,C71-72,D1-4,FL1,J1-2,R1,R7-10,R34-56,R66,SW1,TP1,U1-5,Y2-3",
+    "used_designators": "#PWR1-64,#PWR66,#PWR70-71,#PWR74,#PWR91,#PWR96-103,C14-34,C59,C69,C71-72,D1-4,FL1,J1-2,R1,R7-10,R34-59,R66,SW1-2,TP1,U1-6,Y2-3",
     "variants": [
       {
         "name": "UNHEATED"

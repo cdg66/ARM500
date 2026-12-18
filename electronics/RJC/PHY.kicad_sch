@@ -2151,6 +2151,16 @@
 	)
 	(wire
 		(pts
+			(xy 172.72 92.71) (xy 154.94 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02adf381-67b4-44ed-81b2-0cab87f4b3f8")
+	)
+	(wire
+		(pts
 			(xy 87.63 73.66) (xy 87.63 97.79)
 		)
 		(stroke
@@ -2531,7 +2541,7 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 92.71) (xy 154.94 92.71)
+			(xy 196.85 92.71) (xy 180.34 92.71)
 		)
 		(stroke
 			(width 0)
@@ -2771,7 +2781,7 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 90.17) (xy 154.94 90.17)
+			(xy 242.57 90.17) (xy 154.94 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2839,7 +2849,17 @@
 		)
 		(uuid "3895a23a-b814-409f-8c72-e3346c2dd8c6")
 	)
-	(label "CHOKE_LINE_p"
+	(label "CLK"
+		(at 156.21 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "48731bb8-e0d9-49d0-b2ff-b9219318ba2f")
+	)
+	(label "CHOKE_LINE_P"
 		(at 191.77 110.49 0)
 		(effects
 			(font
@@ -2882,7 +2902,7 @@
 	)
 	(hierarchical_label "WAKE"
 		(shape bidirectional)
-		(at 196.85 90.17 0)
+		(at 242.57 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5656,6 +5676,182 @@
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
 					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 176.53 92.71 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9541d132-3fab-459d-be1f-035f4dd6ff92")
+		(property "Reference" "R53"
+			(at 171.704 91.694 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "33R"
+			(at 182.118 91.694 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 176.784 91.694 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+			(at 176.53 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 176.53 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Precision" "1%"
+			(at 186.182 91.694 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 189.992 91.694 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey Part Number (CT)" ""
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-2RKF33R0X"
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFG" "Panasonic"
+			(at 176.53 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9b37fa23-3947-4375-837e-f9c03b1bbcdd")
+		)
+		(pin "1"
+			(uuid "30e73f53-19a3-4082-a9e7-6d5692f85fb5")
+		)
+		(instances
+			(project "RJC"
+				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
+					(reference "R53")
 					(unit 1)
 				)
 			)
