@@ -17,7 +17,8 @@ A six-axis, tabletop robotic arm project inspired by collaborative industrial ar
 
 ## Current concept
 
-- Candidate motor: CubeMars RI50 KV100 frameless inrunner BLDC.
+- Candidate motors: CubeMars RO100 KV55 Standard with Hall and temperature sensors for J1 (base) and J2 (shoulder), pending validation; the earlier RI50 KV100 concept remains the baseline for other axes until separately reviewed.
+- RO100 J1/J2 evaluation and preliminary calculations: `docs/calculations/preliminary_mechanical_loads_revA.md` (Addendum A); motor decision: `docs/decisions/0005-ro100-kv55-j1-j2.md`.
 - Candidate drive: one custom FOC joint-controller PCB per axis.
 - Candidate DC distribution: shared nominal 48 V motor bus, kept available during controller sleep; final voltage and protection design TBD.
 - Joint electronics: candidate onsemi T30HM1TS2500 10BASE-T1S MAC-PHY with always-on VBAT wake domain and INH-controlled switched low-voltage regulators.
