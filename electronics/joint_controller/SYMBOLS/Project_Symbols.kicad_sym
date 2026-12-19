@@ -791,7 +791,7 @@
 			(pin input line
 				(at -2.54 -29.21 0)
 				(length 2.54)
-				(name "EN/ULVO"
+				(name "EN/UVLO"
 					(effects
 						(font
 							(size 1.27 1.27)

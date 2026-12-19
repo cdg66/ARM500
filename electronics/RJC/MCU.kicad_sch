@@ -5292,7 +5292,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "MAX6035xxUR25"
+		(property "Value" "MAX6035AAUR25+T"
 			(at 73.66 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
