@@ -181,3 +181,113 @@ These speeds appear modest relative to the RI50's advertised speed capability, b
 - RI50 KV100 motor ratings are preliminary candidate values taken from the CubeMars product information discussed during concept sizing; obtain the exact motor variant datasheet and torque-speed/thermal curves before design release.
 - Link masses, COM locations, reducer ratios, efficiency and joint speeds in this note are project assumptions, not manufacturer specifications.
 - Bearing dimensions are standard 6004 envelope dimensions; this note does not establish suitability or life.
+
+
+---
+
+# Addendum — RO100 KV55 evaluation for J1 and J2
+
+**Date:** 2026-12-17  
+**Status:** candidate evaluation; does not supersede the original RI50 Rev A baseline until the motor and transmission decision is released.
+
+## A1. Candidate motor data
+
+The candidate for the base (J1) and shoulder (J2) is the **CubeMars RO100 KV55 Standard with Hall and temperature sensors**.
+
+| Parameter | Manufacturer value |
+|---|---:|
+| Rated voltage | 48 V |
+| Rated torque | 4 N·m |
+| Rated speed | 2,000 rpm |
+| Rated current | 20 A DC |
+| Peak torque | 12 N·m |
+| Peak current | 62 A DC |
+| Speed constant | 55 rpm/V |
+| Torque constant | 0.2 N·m/A |
+| Pole pairs | 21 |
+| Phase-to-phase resistance | 143 mΩ |
+| Phase-to-phase inductance | 137 µH |
+| Rotor inertia (standard) | 8,700 g·cm² = 8.70×10⁻⁴ kg·m² |
+| Motor mass (standard) | 710 g |
+| Standard motor envelope | Ø113.5 × 36.2 mm |
+
+The Standard version is recorded as the current candidate because it includes Hall and temperature sensors. The Lite version is lighter (525 g) but the listed Lite version does not include those sensors. Confirm the exact ordering code and sensor interface before procurement.
+
+Manufacturer source: CubeMars RO100 KV55 Standard product page:
+https://www.cubemars.com/product/ro100-kv55-standard-with-hall-frameless-torque-motor.html
+
+## A2. J2 shoulder torque check with RO100
+
+The original Rev A load estimate remains the starting load case:
+
+- Payload excluding gripper: 0.5 kg.
+- Gripper + adapter placeholder: 1.075 kg.
+- Total represented distal/arm mass: 4.925 kg.
+- Horizontal-arm gravity torque at J2: 19.58 N·m.
+- Assumed J2 acceleration: 2 rad/s².
+- Point-mass inertia estimate: 0.953 kg·m².
+- Same-direction gravity-plus-acceleration estimate: 21.49 N·m.
+
+This is a preliminary planar estimate, not a full inverse-dynamics result. It excludes reducer/motor inertia, friction, cable forces, impact, emergency-stop loads, mass uncertainty and structural compliance.
+
+For a provisional 12:1 reducer and the same assumed 65% efficiency:
+
+[
+T_{motor} = rac{T_{J2}}{i\eta}
+= \frac{21.49}{12\times0.65}
+= 2.755\;\mathrm{N\,m}
+]
+
+The required motor torque is approximately 68.9% of the RO100's 4 N·m rated torque. The corresponding idealized output torques are:
+
+| RO100 operating point | Reducer ratio | Assumed efficiency | Idealized output torque |
+|---|---:|---:|---:|
+| 4 N·m rated motor torque | 12:1 | 65% | 31.2 N·m |
+| 12 N·m peak motor torque | 12:1 | 65% | 93.6 N·m |
+
+The 12 N·m figure is a peak capability only. Its permitted duration and duty cycle must be confirmed with CubeMars; it is not a continuous design point. The reducer, output shaft, bearings, housing and brakes must be rated independently for the resulting loads.
+
+At the illustrative J2 output speed of 60°/s (10 rpm), a 12:1 ratio gives 120 rpm motor speed. This is a kinematic conversion only; verify the motor torque-speed curve and voltage margin at the actual operating point.
+
+## A3. J1 base joint
+
+J1 rotates about the base axis and is not sized by the J2 horizontal-arm gravity moment. Its motor sizing is governed primarily by the arm's yaw-axis rotational inertia, angular acceleration, friction, cable/hose torque, reducer inertia and required slew speed.
+
+The existing Rev A mass table does not provide the complete radial mass distribution about J1, so a defensible J1 torque/current calculation cannot yet be made. Do not infer J1 adequacy from the J2 calculation or select a final J1 ratio until the CAD mass properties and J1 motion profile are available.
+
+## A4. Electrical current and eFuse implications
+
+CubeMars lists 20 A DC rated current and 62 A DC peak current for the RO100. These are the motor manufacturer's DC-current figures; do not reinterpret them as phase RMS current.
+
+The 48 V rated electrical input corresponding to 20 A is 960 W. The datasheet's rated mechanical point is 4 N·m at 2,000 rpm:
+
+[
+P_{mech}=T\omega
+=4\times\frac{2\pi\times2000}{60}
+=837.8\;\mathrm{W}
+]
+
+The ratio of mechanical output to 48 V × 20 A is approximately 87.3%, consistent with the scale of the rated operating point. This is a rated-point cross-check, not a full efficiency map.
+
+A single TPS16851 device's 20 A design capability leaves essentially no margin for the motor's full rated DC input current. The motor's 62 A peak DC rating is also above one device's current capability. The TPS1685x family datasheet documents a primary/secondary parallel-eFuse configuration; if used, follow the device-specific sharing, ILIM, ITIMER, MODE, SWEN, IMON and DVDT requirements. Do not assume that ITIMER alone makes a 20 A device capable of carrying 62 A: ITIMER only controls the allowed duration of current above the programmed overcurrent threshold and below fast-trip, within the datasheet's limits.
+
+The actual eFuse arrangement must be sized from the drive's measured DC-link current waveform and thermal conditions, not by equating motor torque current to DC-bus current. Validate peak duration, repetitive-event recovery, startup/inrush and fault behavior on the prototype.
+
+## A5. Transmission ratio and status
+
+The earlier discussion proposed 4:1 for J1 and 12:1 for J2 as exploratory ratios. They are **not approved ratios**. The original Rev A candidate ratios (J1 16:1, J2 72:1) remain historical RI50-based estimates and should not be silently treated as compatible with the RO100.
+
+For J2, 12:1 gives 31.2 N·m idealized rated output at the assumed 65% efficiency, versus the 21.49 N·m preliminary load estimate. This is a nominal torque comparison only; margin must be assessed against uncertainty, thermal duty, reducer peak/continuous ratings, output speed, backdrivability and safety-brake requirements.
+
+## A6. Required validation before design freeze
+
+1. Replace the assumed link, wrist, gripper, adapter and cable masses/centres of mass with CAD mass properties.
+2. Calculate J1 yaw inertia and required torque over the planned slew/acceleration profile.
+3. Run full 6-DOF inverse dynamics for the 0.5 kg payload across the reachable workspace.
+4. Obtain the exact RO100 Standard datasheet/curve and confirm peak-torque duration, duty cycle, cooling and temperature limits.
+5. Confirm whether the selected motor's Hall/temperature sensors are used, and retain the selected independent absolute rotor/output feedback architecture as appropriate.
+6. Size and validate each motor inverter for rated and peak phase current, switching loss and thermal conditions.
+7. Derive DC-link current from the actual inverter operating envelope; validate TPS16851 parallel operation and ITIMER settings against TI's datasheet and measured transients.
+8. Validate reducer continuous/peak torque, speed, efficiency, backlash, stiffness, fatigue and bearing loads.
+9. Revisit brake sizing and the independent hardwired torque-inhibit path for gravity-loaded axes.
+
