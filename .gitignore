@@ -1,2 +1,2 @@
-# KiCad lock files
-*.lck
+__pycache__/
+*.pyc
