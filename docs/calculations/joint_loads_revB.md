@@ -89,38 +89,57 @@ local DC-bus capacitor bank. Consequences:
    legitimate peaks.** This matches ADR-0003 verification item 2 ("do not substitute motor phase
    current for DC-bus current") and Addendum A4.
 
-## 5. Recommended eFuse configuration (fixes ADR-0003 ↔ ADR-0005 contradiction)
+## 5. Selected eFuse configuration: **2 × TPS16851 in parallel per RO100 branch** (fixes ADR-0003 ↔ ADR-0005)
 
-TPS16851 has an *absolute* max output/current path rating near 20 A-class; 62 A cannot be passed by
-one device even briefly beyond SOA. Options, in order of preference:
+Design decision (Rev B.1): the TPS16851 is a **20 A-class device** (TI's standalone eFuse portfolio
+tops out there — no 40 A+ single package exists), while the CubeMars DC envelope per RO100 joint is
+**20 A continuous / 62 A short-duty**. One device cannot pass either point with margin, so each
+RO100 branch (J1, J2) uses **two TPS16851 in TI's documented primary/secondary parallel mode**.
+Rejected alternatives: single device at ILIM > 20 A (exceeds absolute rating); a higher-current
+single eFuse (part does not exist — earlier "TPS16690" reference was erroneous); discrete
+hot-swap controller + external FETs (viable fallback, but adds a design cycle we avoid by paralleling).
 
-- **Option A (recommended): do not force one eFuse to carry 62 A.** Set ILIM ≈ 22–25 A (continuous
-  rating + margin), ITIMER long enough for measured startup/inrush, and rely on:
-  (a) firmware I_q limit ≤ 60 A pk, (b) hardware gate-driver OCP latching in µs, (c) a properly
-  sized DC-bus cap bank so real battery-lead current during a 60 A phase peak stays near the
-  computed average + ripple (< ILIM). Validate with measured DC-link waveforms (Addendum A6 item 7).
-- **Option B: two TPS16851 in TI's documented primary/secondary parallel mode** per RO100 branch
-  (J1, J2) if measured DC transients genuinely exceed 25 A — follow datasheet shared ILIM/IMON
-  interlock requirements exactly. Four devices total (2×RO100 branches + singles for others) or
-  six-to-eight across the arm; doubles sense/resistor count and layout area.
-- **Option C: reselect a higher-current eFuse** (e.g., 80–100 A-class smart power switch) for the
-  RO100 branches only; keeps single-device simplicity but breaks part commonality — needs new
-  symbol/footprint and ADR update.
-- **Voltage note:** TPS1685x absolute max is ~60 V. With a 48 V nominal bus plus regeneration
-  pump-up, headroom is thin. Define the bus clamp (brake resistor / TVS / active clamp) and confirm
-  worst-case V_bus (cold battery, regen into stiff supply) < device rating at all temperatures.
-- RI50 branches (J3–J6): single TPS16851 at ILIM ≈ 3–5 A is fine as-is; no parallel needed.
+**Per-branch sizing targets (computed in `joint_loads_revB.py`, section "[eFuse]"):**
+
+| Parameter | Value | Basis |
+|---|---|---|
+| Branch continuous | 20 A → **10 A/device nominal** | RO100 rated DC ÷ 2 channels |
+| Branch peak (short duty) | 62 A → **≈31 A/device** | RO100 peak DC ÷ 2 — must be inside device transient SOA curve at t_peak; **confirm duration/duty with CubeMars + TI SOA graph** |
+| **ILIM per device** | **12 A → 24 A branch limit** | 20 A rated + ~20 % margin; set via per-device RTN (parallel mode still programs per-channel limits — verify against datasheet wiring for shared vs independent ILIM pins) |
+| ITIMER | from measured cap-inrush | bus cap bank (§6.3) charges through the branch at turn-on; time delay so inrush doesn't nuisance-trip |
+| Ballast LR per channel | ~10 mΩ (or matched copper) | share-mismatch defense: ΔVds = I·ΔRds(on) spread drives circulating error; ballast drop ≈ 0.1 V @ 10 A/dev (~0.2 % of V_bus), loss ≈ 1 W/dev @ 10 A |
+| Worst-case share error | ≈ ±6 % (≈ ±0.6 A/dev @ 20 A branch) | with ΔRds(on) spread ≤ 30 %; keep high-side dev < 20 A rating — validate with measured IMON of both channels |
+
+**Layout/fault requirements for the parallel pair:**
+- Kelvin-connected, symmetric source→load routing per channel; identical copper length/width so
+  R_channel mismatch ≪ ballast value; place both thermal pads on one pour with vias per datasheet.
+- Wire both nFAULT outputs to the same MCU/monitor net (either trip kills the branch).
+- **Asymmetric-fault rule:** if one device desat/trips and the other remains on, the survivor sees
+  up to the full branch fault current — the drive's µs hardware OCP (§3) and firmware I_q clamp
+  remain the first line of defense; do not rely on the second eFuse alone.
+- Common-mode note: during a 60 A pk *phase* transient the DC-lead current is still only a few
+  amps (§4) — the 62 A figure is the motor's own stall/L-R DC rating, which the parallel pair now
+  covers without forcing a nonexistent 60 A single device.
+
+**Unchanged:** RI50 branches (J3–J6) stay single TPS16851 at ILIM ≈ 3–5 A.
+**Voltage note unchanged:** TPS1685x abs max ≈ 60 V vs 48 V bus + regen pump-up — define the bus
+clamp (brake resistor / TVS / active clamp) and confirm worst-case V_bus (cold battery, regen into
+stiff supply) < rating at all temperatures.
 
 ## 6. What this unblocks in the PCB (WIP sheets)
 
 1. `DRIVER.kicad_sch`: pick 80 V / ≥70 A pulsed MOSFET pair, 0.5–1 mΩ shunts (or inline sense) for
    ±70 A, gate driver with hardwired INH/torque-inhibit per ADR-0002, comparator OCP threshold =
    65 A pk mapped to shunt.
-2. `EFUSE.kicad_sch`: implement Option A first (single device, ILIM 22–25 A, tunable RTN/timer
-   resistors, test points for IMON); leave footprints for Option B second device populated-LTC.
+2. `EFUSE.kicad_sch`: J1/J2 branches = 2 × TPS16851 in primary/secondary parallel (§5), per-device
+   ILIM 12 A via tunable RTN, timer RC from measured inrush, per-channel IMON test points, both
+   nFAULT tied together, ~10 mΩ ballast (or matched copper) per channel. J3–J6 stay single devices
+   at ILIM 3–5 A. Total device count on the board: 2×2 + 4×1 = **8 TPS16851**.
 3. DC-bus capacitor bank sized from §4: bound ΔV during a 60 A pk / 10 ms transient to ≤2–3 V ⇒
    C ≥ I·t/ΔV ≈ 60·0.01/2.5 ≈ 240 µF minimum effective per RO100 joint (plus bulk upstream).
-4. Update ADR-0003 status once measured waveforms confirm the option chosen.
+4. Update ADR-0003 status to record the selected configuration: 2 × TPS16851 parallel on RO100
+   branches (supersedes the single-device/parallel ambiguity vs ADR-0005); keep the measured-
+   waveform validation (Addendum A6 item 7) as the release gate for ILIM/ITIMER values.
 
 ## 7. Caveats
 

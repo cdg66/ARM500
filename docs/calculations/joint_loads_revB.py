@@ -89,3 +89,35 @@ print()
 print("Torque-limit cross-check: I_phase at rated/peak torque")
 for m in (RO100, RI50):
     print(f"  {m['name']}: I(T_rated)={m['T_rated']/m['Kt']:5.1f} Apk, I(T_peak)={m['T_peak']/m['Kt']:5.1f} Apk")
+
+# ============================================================================================
+# eFuse branch sizing: 2 x TPS16851 (20 A class) in parallel per RO100 branch  [Rev B.1]
+# -------------------------------------------------------------------------------------------
+# Rationale (see joint_loads_revB.md section 5): the CubeMars DC rating for one RO100 is
+# I_rated = 20 A continuous and I_peak = 62 A short-duty. A single 20 A-class TPS16851 cannot
+# pass either point with margin, so each RO100 branch (J1, J2) uses TWO devices in TI's
+# documented primary/secondary parallel configuration. Numbers below are the design targets
+# to set ILIM / ITIMER and to check current sharing.
+#   dVds = I * Rdson : max differential between the two channels over the whole load range;
+#   ballast LR drops ~1-2% of V_BUS at full branch current -> dominates mismatch, target <10%.
+Rdson_nom_moh = 7.0     # placeholder: REPLACE with measured production spread (lot sample)
+I_branch_cont = RO100["I_rated"]          # 20 A continuous per RO100 branch
+I_branch_peak = RO100["I_peak"]           # 62 A short-duty transient per branch
+n_par         = 2
+k_match       = 0.30                      # allowed share mismatch factor after ballast
+LR_ballast    = 0.010                     # intentional series ballast per channel [Ohm]
+
+dVds_spread_V = I_branch_cont * (Rdson_nom_moh*1e-3) * k_match      # worst-case dVds @ cont.
+dI_share_A    = dVds_spread_V / (2*LR_ballast + 2*Rdson_nom_moh*1e-3)  # induced share error
+share_hi_pct  = 100*(0.5 + 0.5*dI_share_A/I_branch_cont*n_par/2*2)/1  # simplified below
+share_hi_A    = I_branch_cont/2 + dI_share_A/2
+ILIM_per_dev  = 12.0                      # per-device: 2x12 = 24 A > 20 A rated + 20% margin
+ILIM_check    = f"per-dev {ILIM_per_dev:.0f} A -> branch {ILIM_per_dev*n_par:.0f} A"
+t_62A_allow_s = 1.0                       # SOA allowance for 31 A/dev vs 20 A class -- CONFIRM w/ TI
+print("\n[eFuse] 2x TPS16851 parallel per RO100 branch (J1, J2):")
+print(f"  branch continuous {I_branch_cont:.0f} A -> {I_branch_cont/n_par:.0f} A/dev nominal")
+print(f"  branch peak {I_branch_peak:.0f} A -> {I_branch_peak/n_par:.0f} A/dev (SOA time {t_62A_allow_s}s assumed)")
+print(f"  ILIM proposal: {ILIM_check}")
+print(f"  ballast {LR_ballast*1e3:.1f} mOhm/channel; share worst-case ~{share_hi_A:.1f} A/dev "
+      f"(mismatch {dI_share_A:.1f} A from {dVds_spread_V:.0f} mV dVds spread)")
+print(f"  RI50 branches J3-J6: single device, ILIM 3-5 A (unchanged)")
