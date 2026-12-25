@@ -33,7 +33,7 @@ def drive_point(mot, tau_motor, omega_motor_rad_s):
     I_ph = tau_motor / mot["Kt"]
     p_mech = tau_motor * omega_motor_rad_s
     if mot["R_LL"]:
-        p_cu = 1.5 * I_ph**2 * mot["R_LL"]
+        p_cu = 1.5 * I_ph**2 * (mot["R_LL"] / 2.0)   # R_ph = R_LL/2
     else:
         p_cu = 0.0                                   # RI50 phase R unknown -> conservative omit
     p_in = (p_mech + p_cu) / ETA_INV

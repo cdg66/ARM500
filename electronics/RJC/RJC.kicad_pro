@@ -526,7 +526,7 @@
         "uuid": "058e0055-fed5-4058-9e36-426401406639"
       }
     ],
-    "used_designators": "#PWR1-80,#PWR91,#PWR96-103,C14-39,C59,C69-72,D1-4,FL1,J1-2,L1,R1,R7-10,R34-64,R66-67,SW1-2,TP1,U1-8,Y2-3",
+    "used_designators": "#PWR1-85,#PWR91,#PWR96-103,C14-41,C59,C69-72,D1-4,FL1,J1-2,L1,R1,R7-10,R34-70,SW1-2,TP1,U1-9,Y2-3",
     "variants": [
       {
         "name": "UNHEATED"

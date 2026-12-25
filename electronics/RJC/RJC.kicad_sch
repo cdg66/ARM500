@@ -1564,6 +1564,16 @@
 	)
 	(wire
 		(pts
+			(xy 125.73 135.89) (xy 200.66 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3acf4bf0-0436-4bcc-abfd-3508f4c5e108")
+	)
+	(wire
+		(pts
 			(xy 72.39 57.15) (xy 80.01 57.15)
 		)
 		(stroke
@@ -1644,7 +1654,7 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 135.89) (xy 200.66 135.89)
+			(xy 125.73 133.35) (xy 200.66 133.35)
 		)
 		(stroke
 			(width 0)
@@ -3115,39 +3125,9 @@
 				(justify right)
 			)
 		)
-		(pin "ADC1_IN4" bidirectional
-			(at 228.6 59.69 0)
-			(uuid "6fcc2eef-3c54-41c9-a93b-0754db40d897")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "ADC2_IN1" bidirectional
 			(at 228.6 57.15 0)
 			(uuid "b397f4b5-13f9-43fd-8f29-4f84e2fd5ad5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "I2C2_SCL" bidirectional
-			(at 219.71 43.18 90)
-			(uuid "831e3935-9dc3-4a94-a303-e0e9397ff88b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "I2C2_SDA" bidirectional
-			(at 222.25 43.18 90)
-			(uuid "1da6fc7a-abbe-410b-ae5e-7b5eda8b1da1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3206,7 +3186,7 @@
 			)
 		)
 		(pin "PB2" bidirectional
-			(at 200.66 135.89 180)
+			(at 200.66 133.35 180)
 			(uuid "0c148c19-ea92-4ba5-8a4c-86374968c2c8")
 			(effects
 				(font
@@ -3223,6 +3203,66 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "PB11" bidirectional
+			(at 200.66 135.89 180)
+			(uuid "513ea6da-63c9-4e43-a541-9c5e39c919eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C1_SCL" bidirectional
+			(at 219.71 43.18 90)
+			(uuid "1d3b07c9-9484-4fc9-947a-ba9e041b89ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C1_SDA" bidirectional
+			(at 222.25 43.18 90)
+			(uuid "1de5aed1-372d-49f9-a97c-64c85f66df7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TIM1_CH1" bidirectional
+			(at 228.6 82.55 0)
+			(uuid "02ca7288-6c79-4065-b047-add6645b829c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TIM1_CH2" bidirectional
+			(at 228.6 85.09 0)
+			(uuid "2891edc9-65b8-4342-952e-65d61c2f06b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC2_IN15" bidirectional
+			(at 228.6 59.69 0)
+			(uuid "e54b9911-0e4a-4199-a6ea-399445b015ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -3544,7 +3584,7 @@
 			)
 		)
 		(pin "~{FLT}" output
-			(at 125.73 135.89 0)
+			(at 125.73 133.35 0)
 			(uuid "4e35ca2c-385d-4fd5-930d-c0b3100e2935")
 			(effects
 				(font
@@ -3576,6 +3616,16 @@
 		(pin "~{EN}" bidirectional
 			(at 125.73 66.04 0)
 			(uuid "e70fef7e-d2ba-4f32-b1b6-c6b3b5698ee1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{FLT2}" output
+			(at 125.73 135.89 0)
+			(uuid "f744c5ec-c469-45f9-a4a5-0452115aa738")
 			(effects
 				(font
 					(size 1.27 1.27)

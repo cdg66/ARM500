@@ -26,11 +26,11 @@ RI50 phase resistance unknown (TBD datasheet). These are estimates, not released
 
 | Ratio | τ_out demand | τ_motor | % of rated torque | n_motor | I_phase @ demand | I_dc avg @ demand |
 |---:|---:|---:|---:|---:|---:|---:|
-| 10:1 | 21.60 N·m | 3.32 N·m | 83 % | 100 rpm | 16.6 A pk | ~2.1 A |
-| **12:1** | **21.65 N·m** | **2.78 N·m** | **69 %** | **120 rpm** | **13.9 A pk** | **~1.7 A** |
-| 16:1 | 21.78 N·m | 2.09 N·m | 52 % | 160 rpm | 10.5 A pk | ~1.3 A |
-| 20:1 | 21.94 N·m | 1.69 N·m | 42 % | 200 rpm | 8.4 A pk | ~1.1 A |
-| 24:1 | 22.14 N·m | 1.42 N·m | 36 % | 240 rpm | 7.1 A pk | ~1.0 A |
+| 10:1 | 21.60 N·m | 3.32 N·m | 83 % | 100 rpm | 16.6 A pk | ~1.4 A |
+| **12:1** | **21.65 N·m** | **2.78 N·m** | **69 %** | **120 rpm** | **13.9 A pk** | **~1.2 A** |
+| 16:1 | 21.78 N·m | 2.09 N·m | 52 % | 160 rpm | 10.5 A pk | ~1.0 A |
+| 20:1 | 21.94 N·m | 1.69 N·m | 42 % | 200 rpm | 8.4 A pk | ~0.9 A |
+| 24:1 | 22.14 N·m | 1.42 N·m | 36 % | 240 rpm | 7.1 A pk | ~0.9 A |
 
 At 12:1 the reducer's idealized rated output is 4·12·0.65 = **31.2 N·m vs 21.65 N·m demand → 1.44×
 continuous margin** (Rev A's 1.26× was for the RI50/72:1 case). Still modest after friction, mass
@@ -64,7 +64,7 @@ envelope:
 | DC-link continuous (eFuse ILIM cont.) | **20 A** (CubeMars rated DC) | 1.7 A | manufacturer DC rating |
 | DC-link peak (eFuse transient pass) | **62 A** for confirmed t_peak (CubeMars; ask duration/duty) | 4.8 A | manufacturer DC rating |
 | Bus voltage | 48 V nom; device min 60 V abs + regen clamp | same | TPS1685x family max 60 V → **see §5** |
-| Worst-case stall/L-R transient | I_sc = 48 V/(1.5·R_ph) ≈ **672 A** — hardware OCP must trip < 65 A in µs | similar ratio | KVL at zero speed; L=68.5 µH/phase → τ_e≈0.5 ms |
+| Worst-case stall/L-R transient | I_sc = 48 V/(1.5·R_ph) ≈ **447 A** (R_ph = 71.5 mΩ) — hardware OCP must trip < 65 A in µs | similar ratio | KVL at zero speed; L=68.5 µH/phase → τ_e≈1 ms |
 
 **Driver stage spec (both boards):** 3-phase NMOS half-bridge (or integrated gate driver + FETs),
 Vds ≥ 80 V, Id_cont ≥ 25 A / Id_pk ≥ 70 A pulsed for the RO100 board; Rds(on) budget so that
