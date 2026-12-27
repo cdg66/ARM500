@@ -2129,12 +2129,6 @@
 		(color 0 0 0 0)
 		(uuid "b4d13c2d-eb0b-4abb-a9ca-f29f97b32c4c")
 	)
-	(junction
-		(at 111.76 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d14df6b0-6344-4d72-9b56-2ec783c5e236")
-	)
 	(no_connect
 		(at 125.73 110.49)
 		(uuid "3dfd9f09-2fd5-4558-965a-7779ec309e00")
@@ -2261,16 +2255,6 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 74.93) (xy 111.76 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24259ab0-7b2d-41b1-9feb-ed4f5b9aaed6")
-	)
-	(wire
-		(pts
 			(xy 128.27 49.53) (xy 128.27 50.8)
 		)
 		(stroke
@@ -2328,26 +2312,6 @@
 			(type default)
 		)
 		(uuid "52f225a8-a7ca-40c2-b492-0c4552abd080")
-	)
-	(wire
-		(pts
-			(xy 111.76 58.42) (xy 111.76 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "584fd1ff-aa45-429f-9e11-09852e613196")
-	)
-	(wire
-		(pts
-			(xy 154.94 110.49) (xy 168.91 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a8dca3d-82e2-4e55-8a33-787cd8c03b11")
 	)
 	(wire
 		(pts
@@ -2451,6 +2415,16 @@
 	)
 	(wire
 		(pts
+			(xy 154.94 110.49) (xy 168.91 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "950049ad-4be9-4938-8751-16103eac242e")
+	)
+	(wire
+		(pts
 			(xy 87.63 97.79) (xy 125.73 97.79)
 		)
 		(stroke
@@ -2531,6 +2505,16 @@
 	)
 	(wire
 		(pts
+			(xy 154.94 102.87) (xy 168.91 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa1fe974-503b-46d6-af8b-4ee8b18da3ae")
+	)
+	(wire
+		(pts
 			(xy 194.31 143.51) (xy 194.31 146.05)
 		)
 		(stroke
@@ -2548,16 +2532,6 @@
 			(type default)
 		)
 		(uuid "ae0cff72-4ccc-4454-880b-0464a8d05999")
-	)
-	(wire
-		(pts
-			(xy 111.76 81.28) (xy 125.73 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afb1eaae-4cf3-4fad-9574-a0ce7231be79")
 	)
 	(wire
 		(pts
@@ -2591,7 +2565,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 81.28) (xy 111.76 81.28)
+			(xy 77.47 81.28) (xy 125.73 81.28)
 		)
 		(stroke
 			(width 0)
@@ -2658,16 +2632,6 @@
 			(type default)
 		)
 		(uuid "d2acd906-8f9c-4c5c-9905-8a4542874d37")
-	)
-	(wire
-		(pts
-			(xy 154.94 102.87) (xy 168.91 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d334f704-90e6-47d1-90e7-0143100d5f6b")
 	)
 	(wire
 		(pts
@@ -2830,7 +2794,7 @@
 		(uuid "17c6ac3e-7814-4031-8cc7-bc82c11e5bbc")
 	)
 	(label "LINE_P"
-		(at 156.21 110.49 0)
+		(at 154.94 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2880,7 +2844,7 @@
 		(uuid "85624767-0bb4-4098-ab8a-6699dfe03aee")
 	)
 	(label "LINE_N"
-		(at 156.21 102.87 0)
+		(at 154.94 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3253,9 +3217,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "21ad20b2-96f8-4ed6-ab81-a0f808b731b8")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR4"
 			(at 48.26 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -3267,7 +3230,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 48.26 87.63 0)
+			(at 48.26 89.154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3315,85 +3278,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 111.76 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "27d4f85e-5860-4848-9a6a-382f20f86420")
-		(property "Reference" "#PWR08"
-			(at 111.76 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 111.76 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 111.76 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "030faaa2-d784-41ec-990a-74589336cfe4")
-		)
-		(instances
-			(project "RJC"
-				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR08")
+					(reference "#PWR4")
 					(unit 1)
 				)
 			)
@@ -3409,9 +3294,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2ebfd663-0b1c-46ee-8007-ae277d9f6048")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR10"
 			(at 87.63 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3423,7 +3307,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 87.63 53.34 0)
+			(at 87.63 54.864 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3471,7 +3355,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR010")
+					(reference "#PWR10")
 					(unit 1)
 				)
 			)
@@ -3942,7 +3826,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "47fd57d4-a3f5-4eee-b4ac-fe9c703c4540")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR6"
 			(at 144.78 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3954,7 +3838,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 144.78 29.21 90)
+			(at 144.78 30.734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4002,189 +3886,8 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR06")
+					(reference "#PWR6")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 111.76 71.12 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4a7c3a42-df96-48f6-a5ce-04ddd074253a")
-		(property "Reference" "R35"
-			(at 115.316 69.088 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10K"
-			(at 115.316 70.866 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 110.744 70.866 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf"
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 111.76 71.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Precision" "1%"
-			(at 115.824 74.422 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0402"
-			(at 115.824 72.644 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Digikey Part Number (CT)" ""
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RMCF0402FT10K0"
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MFG" "Stackpole Electronics"
-			(at 111.76 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "cc8615b1-9250-48c9-b48f-dfe8177c10f9")
-		)
-		(pin "1"
-			(uuid "0f772d8c-51d6-4780-8fe9-c01d897b5e50")
-		)
-		(instances
-			(project "RJC"
-				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "R35")
-					(unit 1)
-					(variant
-						(name "UNHEATED")
-						(dnp yes)
-						(in_bom no)
-					)
 				)
 			)
 		)
@@ -4386,7 +4089,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63032b4c-fad3-4a49-bdd6-a659d3b917b9")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR7"
 			(at 142.24 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4398,7 +4101,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 142.24 29.21 90)
+			(at 142.24 30.734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4446,7 +4149,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR07")
+					(reference "#PWR7")
 					(unit 1)
 				)
 			)
@@ -4785,9 +4488,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "788f1a78-27e7-4006-a0a2-505d12d69f85")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR9"
 			(at 100.33 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4799,7 +4501,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 100.33 53.34 0)
+			(at 100.33 54.864 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4847,7 +4549,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR09")
+					(reference "#PWR9")
 					(unit 1)
 				)
 			)
@@ -6709,9 +6411,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d5e8e20c-65c4-4182-a9ef-7d9101876653")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR5"
 			(at 34.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6723,7 +6424,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 34.29 87.63 0)
+			(at 34.29 89.154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6771,7 +6472,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/0d498e18-5fa8-4712-8111-beaba72b2360"
-					(reference "#PWR05")
+					(reference "#PWR5")
 					(unit 1)
 				)
 			)

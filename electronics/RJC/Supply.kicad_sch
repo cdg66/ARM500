@@ -2028,9 +2028,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1071279d-ffa2-462e-ae81-8d94c5b8d668")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR73"
 			(at 214.63 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -2042,7 +2041,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 214.63 95.25 0)
+			(at 214.63 96.774 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2090,7 +2089,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/cd618a56-f6e6-480d-ad23-e9a670381b30"
-					(reference "#PWR073")
+					(reference "#PWR73")
 					(unit 1)
 				)
 			)

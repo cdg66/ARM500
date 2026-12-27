@@ -514,7 +514,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3.3V"
+		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -539,7 +539,7 @@
 					)
 				)
 			)
-			(property "Value" "+3.3V"
+			(property "Value" "+3V3"
 				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -571,7 +571,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -593,7 +593,7 @@
 					)
 				)
 			)
-			(symbol "+3.3V_0_1"
+			(symbol "+3V3_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0 2.54)
@@ -631,7 +631,7 @@
 					)
 				)
 			)
-			(symbol "+3.3V_1_1"
+			(symbol "+3V3_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -1026,7 +1026,7 @@
 		(uuid "7c074ffd-8c43-4592-87cb-c827a072bf8d")
 	)
 	(symbol
-		(lib_id "power:+3.3V")
+		(lib_id "power:+3V3")
 		(at 173.99 97.79 0)
 		(unit 1)
 		(body_style 1)
@@ -1035,9 +1035,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "22e69aeb-e363-4906-8c9e-6f6fa397c347")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR62"
 			(at 173.99 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1049,7 +1048,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 173.99 92.71 0)
+			(at 173.99 94.234 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1080,7 +1079,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 173.99 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -1097,7 +1096,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/c84664df-7c0f-4b5c-b168-33bf35bed8da"
-					(reference "#PWR062")
+					(reference "#PWR62")
 					(unit 1)
 				)
 			)
@@ -1259,7 +1258,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
+		(lib_id "power:+3V3")
 		(at 167.64 97.79 0)
 		(unit 1)
 		(body_style 1)
@@ -1268,9 +1267,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3fa18ce9-f221-4d25-afe5-10310116b49c")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR61"
 			(at 167.64 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1282,7 +1280,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 167.64 92.71 0)
+			(at 167.64 94.234 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1313,7 +1311,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 167.64 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -1330,7 +1328,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/c84664df-7c0f-4b5c-b168-33bf35bed8da"
-					(reference "#PWR061")
+					(reference "#PWR61")
 					(unit 1)
 				)
 			)
@@ -1554,7 +1552,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
+		(lib_id "power:+3V3")
 		(at 200.66 97.79 0)
 		(unit 1)
 		(body_style 1)
@@ -1563,9 +1561,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7e41f2d5-ac3b-4f34-8cad-4ebec42acaa1")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR70"
 			(at 200.66 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1577,7 +1574,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 200.66 92.71 0)
+			(at 200.66 94.234 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1608,7 +1605,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 200.66 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -1625,7 +1622,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/c84664df-7c0f-4b5c-b168-33bf35bed8da"
-					(reference "#PWR070")
+					(reference "#PWR70")
 					(unit 1)
 				)
 			)

@@ -2164,7 +2164,7 @@
 		)
 		(uuid "131cc682-fb50-4489-98b8-55a9ba60345d")
 	)
-	(text "22A "
+	(text "24A\n"
 		(exclude_from_sim no)
 		(at 192.532 95.504 0)
 		(effects
@@ -2373,7 +2373,7 @@
 		(uuid "a2e6f484-163c-45af-9794-f8fd4da030b5")
 	)
 	(junction
-		(at 68.58 210.82)
+		(at 154.94 209.55)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a62871d3-9cea-413d-a26f-5adb0cbd90e6")
@@ -2395,6 +2395,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ae608680-8302-4f87-8519-81ecbd206227")
+	)
+	(junction
+		(at 154.94 199.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b2304fb1-0992-4504-b891-d2889cc7ae12")
 	)
 	(junction
 		(at 113.03 83.82)
@@ -2974,7 +2980,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 219.71) (xy 68.58 220.98)
+			(xy 154.94 218.44) (xy 154.94 219.71)
 		)
 		(stroke
 			(width 0)
@@ -3001,6 +3007,16 @@
 			(type default)
 		)
 		(uuid "47dd49ee-9b75-4ef3-bdbd-26cc33a0373a")
+	)
+	(wire
+		(pts
+			(xy 154.94 199.39) (xy 185.42 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "485e8678-37df-46fb-98ac-2c6b18f321d0")
 	)
 	(wire
 		(pts
@@ -3644,7 +3660,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 208.28) (xy 68.58 212.09)
+			(xy 154.94 207.01) (xy 154.94 210.82)
 		)
 		(stroke
 			(width 0)
@@ -3674,7 +3690,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 213.36) (xy 185.42 210.82)
+			(xy 185.42 209.55) (xy 185.42 213.36)
 		)
 		(stroke
 			(width 0)
@@ -3704,7 +3720,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 210.82) (xy 68.58 210.82)
+			(xy 185.42 209.55) (xy 154.94 209.55)
 		)
 		(stroke
 			(width 0)
@@ -3904,7 +3920,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 199.39) (xy 185.42 199.39)
+			(xy 35.56 199.39) (xy 154.94 199.39)
 		)
 		(stroke
 			(width 0)
@@ -8501,7 +8517,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 68.58 220.98 0)
+		(at 154.94 219.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8512,7 +8528,7 @@
 		(fields_autoplaced yes)
 		(uuid "5773554e-e16d-46d3-885e-ccbf072b24de")
 		(property "Reference" "#PWR082"
-			(at 68.58 227.33 0)
+			(at 154.94 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8523,7 +8539,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 226.06 0)
+			(at 154.94 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8533,7 +8549,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 220.98 0)
+			(at 154.94 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8544,7 +8560,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 220.98 0)
+			(at 154.94 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8555,7 +8571,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 68.58 220.98 0)
+			(at 154.94 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9131,9 +9147,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "72cf486d-3102-4c5c-a48e-e4fde9060c79")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR35"
 			(at 280.67 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -9145,7 +9160,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 280.67 54.61 0)
+			(at 280.67 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9193,7 +9208,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
-					(reference "#PWR035")
+					(reference "#PWR35")
 					(unit 1)
 				)
 			)
@@ -10543,9 +10558,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ab05eedc-12c1-4e0a-81a5-623f6fdf9ab1")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR17"
 			(at 267.97 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10557,7 +10571,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 267.97 54.61 0)
+			(at 267.97 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10605,7 +10619,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
-					(reference "#PWR017")
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -10614,7 +10628,7 @@
 	(symbol
 		(lib_name "C_1")
 		(lib_id "Device:C")
-		(at 68.58 215.9 180)
+		(at 154.94 214.63 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10624,7 +10638,7 @@
 		(dnp no)
 		(uuid "ac82ae89-a18d-49d0-a473-fcc3d0be9d86")
 		(property "Reference" "C40"
-			(at 71.628 212.3439 0)
+			(at 157.988 211.0739 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10635,7 +10649,7 @@
 			)
 		)
 		(property "Value" "220n"
-			(at 71.628 214.8839 0)
+			(at 157.988 213.6139 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10646,7 +10660,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 67.6148 212.09 0)
+			(at 153.9748 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10657,7 +10671,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10668,7 +10682,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10679,7 +10693,7 @@
 			)
 		)
 		(property "Voltage" "100V"
-			(at 73.66 218.44 0)
+			(at 160.02 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10689,7 +10703,7 @@
 			)
 		)
 		(property "Precision" "10%"
-			(at 73.914 220.218 0)
+			(at 160.274 218.948 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10699,7 +10713,7 @@
 			)
 		)
 		(property "Type" "X7R"
-			(at 73.66 216.662 0)
+			(at 160.02 215.392 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10709,7 +10723,7 @@
 			)
 		)
 		(property "Power" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10720,7 +10734,7 @@
 			)
 		)
 		(property "Current" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10731,7 +10745,7 @@
 			)
 		)
 		(property "Digikey Part Number (CT)" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10742,7 +10756,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10753,7 +10767,7 @@
 			)
 		)
 		(property "Sim.Device" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10764,7 +10778,7 @@
 			)
 		)
 		(property "Sim.Type" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10775,7 +10789,7 @@
 			)
 		)
 		(property "Package" "0402"
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10786,7 +10800,7 @@
 			)
 		)
 		(property "MFG" ""
-			(at 68.58 215.9 0)
+			(at 154.94 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12845,9 +12859,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "eb673d58-c934-44c9-89ca-efeed2fe536f")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR37"
 			(at 293.37 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -12859,7 +12872,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 293.37 54.61 0)
+			(at 293.37 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12907,7 +12920,7 @@
 		(instances
 			(project "RJC"
 				(path "/058e0055-fed5-4058-9e36-426401406639/368be6b3-21f4-452d-b8c3-9f34b19714f6"
-					(reference "#PWR037")
+					(reference "#PWR37")
 					(unit 1)
 				)
 			)
@@ -13181,7 +13194,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 68.58 204.47 180)
+		(at 154.94 203.2 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13191,7 +13204,7 @@
 		(dnp no)
 		(uuid "f44a56f4-1bf0-4570-be32-c1c1518bdf48")
 		(property "Reference" "R65"
-			(at 72.136 202.438 0)
+			(at 158.496 201.168 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13201,7 +13214,7 @@
 			)
 		)
 		(property "Value" "150"
-			(at 72.136 204.216 0)
+			(at 158.496 202.946 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13211,7 +13224,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 67.564 204.216 90)
+			(at 153.924 202.946 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13222,7 +13235,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13233,7 +13246,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13244,7 +13257,7 @@
 			)
 		)
 		(property "Power" ""
-			(at 68.58 204.47 90)
+			(at 154.94 203.2 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13255,7 +13268,7 @@
 			)
 		)
 		(property "Precision" "1%"
-			(at 72.644 207.772 0)
+			(at 159.004 206.502 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13265,7 +13278,7 @@
 			)
 		)
 		(property "Package" "0402"
-			(at 72.644 205.994 0)
+			(at 159.004 204.724 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13275,7 +13288,7 @@
 			)
 		)
 		(property "Current" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13286,7 +13299,7 @@
 			)
 		)
 		(property "Digikey Part Number (CT)" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13297,7 +13310,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13308,7 +13321,7 @@
 			)
 		)
 		(property "Sim.Device" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13319,7 +13332,7 @@
 			)
 		)
 		(property "Sim.Type" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13330,7 +13343,7 @@
 			)
 		)
 		(property "MFG" ""
-			(at 68.58 204.47 0)
+			(at 154.94 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
